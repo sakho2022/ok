@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="YEEYIAM vous aide à transformer ce que vous repoussez en petites actions concrètes.">
+  <title>YEEYIAM — Moins remettre à demain. Plus vivre maintenant.</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="YEEYIAM, accueil">YEEYIAM<span>.</span></a>
+      <div class="topbar-note"><span class="status-dot"></span> Votre espace pour passer à l'action</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">LE BON MOMENT, C'EST MAINTENANT</p>
+          <h1>Moins remettre à demain.<br><em>Plus vivre maintenant.</em></h1>
+          <p class="hero-description">Vous n'avez pas besoin de tout finir aujourd'hui. Vous avez juste besoin de commencer quelque part.</p>
+        </div>
+        <div class="hero-mark" aria-hidden="true">
+          <span class="mark-orbit orbit-one"></span>
+          <span class="mark-orbit orbit-two"></span>
+          <span class="mark-core">Y</span>
+          <span class="mark-spark">✳</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Votre espace YEEYIAM">
+        <div class="main-column">
+          <section class="panel tasks-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">FAITES DE LA PLACE</p>
+                <h2>Ce qui vous trotte en tête</h2>
+                <p class="section-intro">Déposez ici ce que vous repoussez. Pas besoin de tout régler maintenant.</p>
+              </div>
+              <div class="task-counter" aria-label="Nombre de tâches en attente"><strong id="pending-count">0</strong><span>/ 10</span></div>
+            </div>
+
+            <form id="add-form" class="add-form">
+              <label class="sr-only" for="task-input">Ajouter une chose à faire</label>
+              <input id="task-input" type="text" maxlength="120" placeholder="Ex. : prendre ce rendez-vous…" autocomplete="off" required>
+              <button class="button button-primary add-button" type="submit"><span>Ajouter</span><span aria-hidden="true">＋</span></button>
+            </form>
+            <p class="form-hint" id="form-hint">Une chose à la fois. Vous pouvez en garder jusqu'à 10 ici.</p>
+
+            <div id="empty-state" class="empty-state">
+              <div class="empty-illustration" aria-hidden="true"><span>✳</span></div>
+              <h3>Votre esprit peut souffler.</h3>
+              <p>Rien en attente pour le moment. Ajoutez une première chose quand vous le souhaitez.</p>
+            </div>
+            <ul id="task-list" class="task-list" aria-live="polite"></ul>
+          </section>
+
+          <section class="wins-strip" aria-label="Vos petites victoires">
+            <div class="wins-icon" aria-hidden="true">✦</div>
+            <div class="wins-copy">
+              <p class="eyebrow">ÇA COMPTE AUSSI</p>
+              <h2>Chaque pas mérite d'être reconnu.</h2>
+              <p id="wins-summary">Vos actions accomplies apparaîtront ici.</p>
+            </div>
+            <div class="wins-total"><strong id="wins-count">0</strong><span>victoire(s)</span></div>
+          </section>
+        </div>
+
+        <aside class="side-column">
+          <section class="panel focus-panel">
+            <div class="focus-topline"><span class="focus-badge"><span class="status-dot"></span> MODE CONCENTRATION</span><span class="focus-spark" aria-hidden="true">✳</span></div>
+            <p class="eyebrow focus-eyebrow">UN PETIT PAS SUFFIT</p>
+            <h2>On s'y met ?</h2>
+            <p class="focus-description">Choisissez une durée, éloignez les distractions et accordez-vous ce moment.</p>
+
+            <div class="focus-task" id="focus-task-box">
+              <span class="focus-task-label">VOTRE PETIT PAS</span>
+              <strong id="focus-task">Choisissez une tâche dans votre liste.</strong>
+            </div>
+
+            <div class="timer" aria-live="off">
+              <svg class="timer-ring" viewBox="0 0 220 220" role="img" aria-label="Minuteur de concentration">
+                <circle class="timer-track" cx="110" cy="110" r="99"></circle>
+                <circle class="timer-progress" id="timer-progress" cx="110" cy="110" r="99"></circle>
+              </svg>
+              <div class="timer-center"><strong id="timer-display">07:00</strong><span id="timer-status">PRÊT QUAND VOUS L'ÊTES</span></div>
+            </div>
+
+            <div class="duration-picker" role="group" aria-label="Durée de concentration">
+              <button type="button" class="duration-option is-selected" data-minutes="7" aria-pressed="true">7 min</button>
+              <button type="button" class="duration-option" data-minutes="15" aria-pressed="false">15 min</button>
+              <button type="button" class="duration-option" data-minutes="25" aria-pressed="false">25 min</button>
+            </div>
+
+            <div class="timer-actions">
+              <button type="button" class="button button-primary timer-start" id="timer-start">Commencer</button>
+              <button type="button" class="button button-quiet" id="timer-reset">Réinitialiser</button>
+            </div>
+            <button type="button" class="complete-button" id="complete-task" disabled>J'ai fait un pas <span aria-hidden="true">↗</span></button>
+            <p class="gentle-note" id="timer-message">Pas de pression. Le plus important, c'est d'avoir commencé.</p>
+          </section>
+
+          <section class="tip-card">
+            <span class="tip-icon" aria-hidden="true">✧</span>
+            <div><p class="eyebrow">LE RAPPEL YEEYIAM</p><p>Une tâche intimidante devient plus légère quand on la transforme en un premier geste.</p></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="footer-brand" href="#">YEEYIAM<span>.</span></a>
+      <p>Avancer à votre rythme, un petit pas après l'autre.</p>
+      <button type="button" class="text-button" id="reset-all">Réinitialiser mes données</button>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="confirm-dialog" id="reset-dialog">
+    <form method="dialog" class="dialog-card">
+      <p class="eyebrow">PETIT MOMENT DE MÉNAGE</p>
+      <h2>Tout effacer ?</h2>
+      <p>Cette action supprimera vos tâches et vos victoires enregistrées sur cet appareil.</p>
+      <div class="dialog-actions">
+        <button class="button button-quiet" value="cancel">Annuler</button>
+        <button class="button button-danger" id="confirm-reset" value="confirm">Tout effacer</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
