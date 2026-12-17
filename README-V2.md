@@ -16,3 +16,4 @@ L'API OpenAI est appelée depuis la Netlify Function `/.netlify/functions/coach`
 - Effacer les données du navigateur les supprime aussi. Il n'y a pas encore de compte ni de synchronisation entre appareils.
 
 Avant une mise en production publique : ajouter une politique de confidentialité complète, une limitation de débit côté serveur et idéalement une protection contre les abus.
+
